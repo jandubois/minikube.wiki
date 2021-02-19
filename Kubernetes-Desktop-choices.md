@@ -34,7 +34,7 @@ We have three implementation choices:
 
 * Changes for long-running VMs (change CPU/memory/disk without losing the
   installed apps/images) requires changes to the libmachine API, which requires
-  minikit to fork libmachine.
+  minikube to fork libmachine.
 
 * We will need a custom "wsl2" driver for Windows to avoid configuring openssh
   in the target "distro" (the "ssh" driver also currently doesn't work on
