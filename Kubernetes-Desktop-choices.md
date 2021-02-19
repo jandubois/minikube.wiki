@@ -1,5 +1,3 @@
-# Kubernetes Desktop choices
-
 ## Constraints
 
 * Support for macOS and Windows Home, (and Linux)
