@@ -5,7 +5,7 @@
 * all open source software, except for the OS itself
 * long-running host that keeps images and apps across reboots
 
-We have three implementation choices:
+We have (at least) three implementation choices:
 
 ### Implement a k3s bootstrapper in upstream minikube
 
@@ -81,7 +81,7 @@ prototype, even though it isn't exposed to the users at all.
 
 * Still have to fork/modify libmachine to implement the changes we want.
 
-### Write our own hyperkit driver
+### Write our own hyperkit driver wrapper
 
 k3s provides most of the bootstrap functionality internally, so we only need
 minimal VM management capabilities:
@@ -115,6 +115,28 @@ minimal VM management capabilities:
 * There may be additional work involved to manage networking between the VM and
   the host; it is unclear how much of the minikube support would benefit us
   given that we already manage port forwarding etc in the app itself.
+
+#### Maybe we can drop the driver completely?
+
+Maybe the functionality of the hyperkit is simple enough that we don't need
+a wrapper, but can implement the whole functionality inside the app itself.
+In the end it is just running the `hyperkit` background process to start the
+VM, and has some logic to find and terminate running VMs.
+
+### Use our own wrapper around libmachine
+
+Similar to writing our own hyperkit driver, just one layer up in the API stack.
+
+#### Advantages
+
+* Would allow us to use other libmachine drivers as well.
+
+#### Disadvantages
+
+Same as the hyperkit driver wrapper, plus:
+
+* We would still need to fork libmachine and extend the API to implement
+  our desired extensions.
 
 ## Recommendation
 
